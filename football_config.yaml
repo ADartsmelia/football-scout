@@ -1,0 +1,24 @@
+# Football News Scout - Simple Setup
+# Just one category for football news
+
+categories:
+  football:
+    name: "Football News"
+    description: "Latest football news, scores, and updates from major sources"
+    websites:
+      - "https://www.espn.com/soccer"
+      - "https://www.bbc.com/sport/football"
+      - "https://edition.cnn.com/sport/football"
+      - "https://www.skysports.com/football"
+      - "https://www.goal.com"
+    rss_feeds: []
+
+settings:
+  default_category: "football"
+  max_articles_per_category: 100
+  scrape_interval_hours: 1
+  language_filter: "en"
+  min_article_length: 100
+  max_article_length: 10000
+
+

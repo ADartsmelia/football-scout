@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # Ollama LLM Service
+  ollama:
+    image: ollama/ollama:latest
+    container_name: football-api-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
+  # ChromaDB Vector Database
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: football-api-chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - CHROMA_SERVER_HOST=0.0.0.0
+      - CHROMA_SERVER_HTTP_PORT=8000
+
+  # News Scraper Service
+  scraper:
+    build: ./scraper
+    container_name: football-api-scraper
+    depends_on:
+      - ollama
+      - chroma
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - CHROMA_URL=http://chroma:8000
+    volumes:
+      - ./scraper/data:/app/data
+      - ./football_config.yaml:/app/config.yaml
+    command: python link_scraper.py
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+
+  # Main API Service
+  api:
+    build: ./api
+    container_name: football-api-server
+    ports:
+      - "8001:8001"
+    depends_on:
+      - ollama
+      - chroma
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - CHROMA_URL=http://chroma:8000
+      - API_HOST=0.0.0.0
+      - API_PORT=8001
+      - FOOTBALL_DATA_API_KEY=bdc76d4a8a624bb7b0a3f61c947eac66
+    volumes:
+      - ./scraper/data:/app/data
+      - ./football_config.yaml:/app/config.yaml
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+
+volumes:
+  ollama_data:
+  chroma_data:

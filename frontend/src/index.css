@@ -1,0 +1,368 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900 text-gray-100 min-h-screen;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold text-gray-100;
+  }
+
+  a {
+    @apply text-primary-400 hover:text-primary-300 transition-colors duration-200;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-500;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-medium py-3 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-glow transform hover:scale-105 active:scale-95;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-700 hover:bg-dark-600 text-gray-200 font-medium py-3 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-sports border border-dark-600 hover:border-dark-500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-sports {
+    @apply bg-gradient-to-r from-sports-victory to-sports-gold hover:from-sports-gold hover:to-sports-gold-dark text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-glow transform hover:scale-105;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card {
+    @apply bg-dark-800/80 backdrop-blur-sm rounded-2xl shadow-sports-lg border border-dark-700/50 p-6 transition-all duration-300 hover:shadow-glow hover:border-dark-600/50 hover:bg-dark-800/90;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .card-premium {
+    @apply bg-gradient-to-br from-dark-800/90 to-dark-900/90 backdrop-blur-md rounded-2xl shadow-sports-lg border border-dark-600/30 p-8 transition-all duration-300 hover:shadow-glow-lg hover:border-primary-500/30 hover:scale-[1.02];
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 bg-dark-700/50 border border-dark-600 rounded-xl text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 backdrop-blur-sm;
+  }
+
+  .select {
+    @apply w-full px-4 py-3 bg-dark-700/50 border border-dark-600 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 backdrop-blur-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium;
+    gap: 8px;
+    min-height: 2rem;
+  }
+
+  .badge-premium {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-primary-500/20 to-primary-600/20 text-primary-300 border border-primary-500/30;
+    gap: 8px;
+    min-height: 2rem;
+  }
+
+  .badge-victory {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-sports-victory/20 to-green-500/20 text-green-300 border border-sports-victory/30;
+    gap: 8px;
+    min-height: 2rem;
+  }
+
+  .badge-defeat {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-sports-defeat/20 to-red-500/20 text-red-300 border border-sports-defeat/30;
+    gap: 8px;
+    min-height: 2rem;
+  }
+
+  .badge-draw {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-sports-draw/20 to-gray-500/20 text-gray-300 border border-sports-draw/30;
+    gap: 8px;
+    min-height: 2rem;
+  }
+
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .stadium-gradient {
+    @apply bg-gradient-to-br from-dark-800 via-dark-700 to-dark-900;
+  }
+
+  .field-gradient {
+    @apply bg-gradient-to-br from-football-stadium-green via-football-grass-green to-football-field-green;
+  }
+
+  .victory-gradient {
+    @apply bg-gradient-to-r from-sports-victory to-green-500;
+  }
+
+  .defeat-gradient {
+    @apply bg-gradient-to-r from-sports-defeat to-red-500;
+  }
+
+  .draw-gradient {
+    @apply bg-gradient-to-r from-sports-draw to-gray-500;
+  }
+
+  /* Loading animations */
+  .loading-shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .loading-shimmer::before {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Match card specific styles */
+  .match-card {
+    @apply card-premium hover:shadow-glow-lg transition-all duration-300;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .match-card:hover {
+    @apply transform scale-[1.02] border-primary-500/30;
+  }
+
+  @media (max-width: 768px) {
+    .match-card:hover {
+      @apply transform-none;
+    }
+  }
+
+  .team-name {
+    @apply font-bold text-lg text-gray-100 group-hover:text-primary-300 transition-colors duration-200;
+  }
+
+  .score-display {
+    @apply text-2xl font-bold text-gray-100 bg-dark-700/50 rounded-xl px-4 py-2 backdrop-blur-sm;
+  }
+
+  .league-badge {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-primary-500/20 to-primary-600/20 text-primary-300 border border-primary-500/30;
+    gap: 8px;
+    min-height: 2rem;
+  }
+
+  /* Badge group styling */
+  .badge-group {
+    @apply flex items-center;
+    gap: 12px;
+  }
+
+  .badge-group-compact {
+    @apply flex items-center;
+    gap: 8px;
+  }
+
+  /* Remove margin from icons inside badges since we use gap */
+  .badge svg,
+  .badge-premium svg,
+  .badge-victory svg,
+  .badge-defeat svg,
+  .badge-draw svg,
+  .league-badge svg {
+    margin-right: 0 !important;
+  }
+
+  /* Override mr-2 class specifically for badges */
+  .badge .mr-2,
+  .badge-premium .mr-2,
+  .badge-victory .mr-2,
+  .badge-defeat .mr-2,
+  .badge-draw .mr-2,
+  .league-badge .mr-2 {
+    margin-right: 0 !important;
+  }
+
+  /* Statistics cards */
+  .stat-card {
+    @apply card-premium text-center p-6 hover:shadow-glow transition-all duration-300;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-primary-400 mb-2;
+  }
+
+  .stat-label {
+    @apply text-gray-400 text-sm font-medium uppercase tracking-wide;
+  }
+
+  /* Navigation styles */
+  .nav-item {
+    @apply flex items-center px-4 py-3 text-gray-300 hover:text-gray-100 hover:bg-dark-700/50 rounded-xl transition-all duration-200;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-item.active {
+    @apply text-primary-400 bg-primary-500/10 border border-primary-500/30;
+  }
+
+  .nav-icon {
+    @apply w-5 h-5 flex-shrink-0 group-hover:text-primary-400 transition-colors duration-200;
+  }
+
+  /* Table styles */
+  .table-premium {
+    @apply w-full bg-dark-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-dark-700/50;
+    width: 100%;
+    max-width: none;
+    overflow-x: auto;
+  }
+
+  .table-header {
+    @apply bg-dark-700/50 backdrop-blur-sm;
+  }
+
+  .table-row {
+    @apply border-b border-dark-700/30 hover:bg-dark-700/30 transition-colors duration-200;
+  }
+
+  .table-cell {
+    @apply px-3 sm:px-6 py-4 text-gray-200 text-sm sm:text-base;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .table-cell {
+      @apply px-2 py-3 text-xs;
+      max-width: 120px;
+    }
+  }
+
+  /* Responsive grid */
+  .grid-premium {
+    @apply grid gap-4 md:gap-6;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .grid-premium-2 {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .grid-premium-3 {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .grid-premium-4 {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Container utilities */
+  .container-safe {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    overflow-x: hidden;
+  }
+
+  .content-wrapper {
+    @apply w-full overflow-hidden;
+    max-width: 100vw;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 to-primary-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-sports-gold to-yellow-400 bg-clip-text text-transparent;
+  }
+
+  .shadow-premium {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .backdrop-premium {
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  /* Text overflow utilities */
+  .text-truncate {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+
+  .text-wrap {
+    @apply break-words overflow-wrap-anywhere;
+  }
+
+  /* Responsive text sizing */
+  .text-responsive {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl md:text-2xl;
+  }
+
+  .text-responsive-xl {
+    @apply text-xl sm:text-2xl md:text-3xl;
+  }
+
+  /* Safe spacing */
+  .space-safe {
+    @apply space-y-4 md:space-y-6;
+  }
+
+  .space-safe-x {
+    @apply space-x-4 md:space-x-6;
+  }
+}

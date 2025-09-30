@@ -1,0 +1,65 @@
+categories:
+  ai_news:
+    description: Latest artificial intelligence news and developments
+    name: AI News
+    rss_feeds:
+    - https://feeds.feedburner.com/oreilly/radar
+    - https://venturebeat.com/ai/feed/
+    websites:
+    - https://www.artificialintelligence-news.com
+    - https://venturebeat.com/ai/
+  business:
+    description: Business news, finance, and economics
+    name: Business
+    rss_feeds:
+    - https://feeds.bloomberg.com/markets/news.rss
+    - https://feeds.reuters.com/reuters/businessNews
+    - https://feeds.finance.yahoo.com/rss/2.0/headline
+    websites:
+    - https://www.bloomberg.com
+    - https://www.reuters.com
+    - https://finance.yahoo.com
+  science:
+    description: Scientific discoveries and research
+    name: Science
+    rss_feeds:
+    - https://feeds.nature.com/nature/rss/current
+    - https://feeds.sciencemag.org/science
+    - https://feeds.newscientist.com/ns/rss/ns_news.xml
+    websites:
+    - https://www.nature.com
+    - https://www.science.org
+    - https://www.newscientist.com
+  sports:
+    description: Sports news, scores, and updates
+    name: Sports
+    rss_feeds:
+    - https://feeds.bbci.co.uk/sport/rss.xml
+    - https://rss.cnn.com/rss/edition_sport.rss
+    - https://feeds.espn.com/espn/rss/news
+    websites:
+    - https://www.espn.com
+    - https://www.bbc.com/sport
+    - https://edition.cnn.com/sport
+  tech:
+    description: Latest technology news, startups, and innovations
+    name: Technology
+    rss_feeds:
+    - https://techcrunch.com/feed/
+    - https://feeds.feedburner.com/oreilly/radar
+    - https://www.wired.com/feed/rss
+    - https://feeds.feedburner.com/venturebeat/SZYF
+    websites:
+    - https://techcrunch.com
+    - https://www.wired.com
+    - https://venturebeat.com
+    - https://www.theverge.com
+settings:
+  default_category: tech
+  language_filter: en
+  max_article_length: 10000
+  max_articles_per_category: 50
+  min_article_length: 100
+  scrape_interval_hours: 2
+
+

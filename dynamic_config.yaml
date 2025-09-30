@@ -1,0 +1,24 @@
+categories:
+  ai_news:
+    description: Latest artificial intelligence news and developments
+    name: AI News
+    rss_feeds:
+      - https://feeds.feedburner.com/oreilly/radar
+      - https://venturebeat.com/ai/feed/
+    websites: []
+  crypto_news:
+    description: Cryptocurrency and blockchain news
+    name: Crypto News
+    rss_feeds:
+      - https://cointelegraph.com/rss
+      - https://decrypt.co/feed
+    websites: []
+settings:
+  default_category: ""
+  language_filter: en
+  max_article_length: 10000
+  max_articles_per_category: 50
+  min_article_length: 100
+  scrape_interval_hours: 2
+
+

@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: football-news-ollama
+    ports:
+      - "11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: football-news-chroma
+    ports:
+      - "8002:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - CHROMA_SERVER_HOST=0.0.0.0
+      - CHROMA_SERVER_HTTP_PORT=8000
+
+  scraper:
+    build: ./scraper
+    container_name: football-news-scraper
+    depends_on:
+      - ollama
+      - chroma
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - CHROMA_URL=http://chroma:8000
+    volumes:
+      - ./scraper/data:/app/data
+      - ./football_config.yaml:/app/config.yaml
+    command: python link_scraper.py
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+
+  api:
+    build: ./api
+    container_name: football-news-api
+    ports:
+      - "8003:8001"
+    depends_on:
+      - ollama
+      - chroma
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - CHROMA_URL=http://chroma:8000
+    volumes:
+      - ./scraper/data:/app/data
+      - ./football_config.yaml:/app/config.yaml
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+
+  ui:
+    build: ./ui
+    container_name: football-news-ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      - API_URL=http://api:8001
+    command: streamlit run enhanced_football_app.py --server.port=8501 --server.address=0.0.0.0
+
+volumes:
+  ollama_data:
+  chroma_data:

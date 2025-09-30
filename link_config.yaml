@@ -1,0 +1,14 @@
+# Link-based News Scout Configuration
+# This file starts empty - users add categories through the web interface
+
+categories: {}
+
+settings:
+  default_category: ""
+  max_articles_per_category: 50
+  scrape_interval_hours: 2
+  language_filter: "en"
+  min_article_length: 100
+  max_article_length: 10000
+
+
